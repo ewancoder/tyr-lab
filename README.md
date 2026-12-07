@@ -121,6 +121,7 @@ Just run `./update.sh`.
 - Media Management
   - Add root folder: /hot/media/music (and /cold/media/music if you want music on HDD)
   - Check "Use Hardlinks instead of Copy"
+  - Enable "Rename Tracks" - otherwise all albums of an artist end up in one folder, and Jellyfin shows them as a single album
 
 - Profiles
   - Quality: keep "Lossless" (FLAC) as the main one, or "Any" if you don't care about lossless
@@ -132,7 +133,9 @@ Just run `./update.sh`.
 
 - Indexers: added by Prowlarr (see below)
 
-- General: grab API key for Prowlarr
+- General: grab API key for Prowlarr, and add it to `.secrets` as `LIDARR_API_KEY=...` (used by splittarr)
+
+> Most FLAC albums are released as a single file + CUE sheet, which Lidarr cannot import. The `splittarr` container watches Lidarr's queue for failed imports, splits such albums into tracks (original file stays for seeding) and imports them.
 
 - UI: dark theme
 

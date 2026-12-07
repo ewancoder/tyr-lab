@@ -12,7 +12,7 @@ if [[ -z "$TIMEZONE" ]]; then
   echo "TIMEZONE=$timezone" >> .secrets
 fi
 
-mkdir -p $CONFIGS_FOLDER/{adguard,seerr}
+mkdir -p $CONFIGS_FOLDER/{adguard,seerr,splittarr}
 mkdir -p $BACKDROPS_FOLDER
 mkdir -p $CACHE_FOLDER/jellyfin
 mkdir -p $COLD_FOLDER/downloads/content
@@ -37,4 +37,8 @@ fi
 
 if [[ -z "$JELLYFIN_API_KEY" ]]; then
     echo "Add JELLYFIN_API_KEY secret to .secrets file for backdrops sync to work"
+fi
+
+if [[ -z "$LIDARR_API_KEY" ]]; then
+    echo "Add LIDARR_API_KEY secret to .secrets file for splittarr (CUE album splitting) to work"
 fi
