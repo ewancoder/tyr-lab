@@ -114,6 +114,14 @@
         server: local
         container: {{HOMEPAGE_VAR_CONTAINER_RADARR}}
 
+    - Music Tracker:
+        icon: lidarr.png
+        href: http://{{HOMEPAGE_VAR_DOMAIN}}:8686
+        description: Lidarr
+        siteMonitor: http://{{HOMEPAGE_VAR_CONTAINER_GATEWAY}}:8686
+        server: local
+        container: {{HOMEPAGE_VAR_CONTAINER_LIDARR}}
+
     - Subtitles Downloader:
         icon: bazarr.png
         href: http://{{HOMEPAGE_VAR_DOMAIN}}:6767

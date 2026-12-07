@@ -15,7 +15,7 @@ Whole **/master** folder is mounted as a volume to each container. This is to av
 - **master/{hot,cold}/downloads** - downloads folder for your torrent tracker. It can be HDD, but it might slow it down with a lot of random writes/reads, so usually it's better to use an SSD if you can afford a "buffer" SSD just for downloads
   - **master/{hot,cold}/downloads/content** - download to this folder in order for it to appear in the Jellyfin
 - **master/{hot,cold}/media** - media files
-  - `/{movies, shows, comics}`
+  - `/{movies, shows, comics, music}`
 - **master/backdrops** - this is a special folder where we store screensaver backdrops (automatically retrieved from Jellyfin)
 
 The reason for having a separate `media-cold` and `media-hot` folders is to know for sure where are the files that are stored on the SSD, and where are the files that are stored on the HDD. If you only use SSD, or only use HDD - just leave the other folder unused. Keep it for future in case you want to expand.
@@ -113,6 +113,29 @@ Just run `./update.sh`.
 
 - UI: dark theme
 
+### Set up Lidarr (not done by configure.sh script yet)
+
+- Authentication method: basic (admin, qwerty)
+- Authentication required: Disable for localhost
+
+- Media Management
+  - Add root folder: /hot/media/music (and /cold/media/music if you want music on HDD)
+  - Check "Use Hardlinks instead of Copy"
+
+- Profiles
+  - Quality: keep "Lossless" (FLAC) as the main one, or "Any" if you don't care about lossless
+  - Metadata: "Standard" (albums only); add EP / Single to it if you want those too
+  - Edit Delay profile: prefer Torrent, instead of Usenet
+
+- Download clients
+  - Add qBitTorrent: localhost:8080, category: lidarr
+
+- Indexers: added by Prowlarr (see below)
+
+- General: grab API key for Prowlarr
+
+- UI: dark theme
+
 ### Set up Bazarr (not done by configure.sh script yet)
 
 Enable: sonarr, radarr
@@ -130,7 +153,7 @@ Enable: sonarr, radarr
 - Authentication required: Disable for localhost
 
 - Indexer proxy (settings -> indexers): flaresolverr, tags - flaresolverr, default settings (localhost:8191)
-- Apps: Radarr, Sonarr (add them using localhost address and API keys)
+- Apps: Radarr, Sonarr, Lidarr (add them using localhost address and API keys)
 - UI: dark theme
 - Indexers
   - 1337x (add 'flaresolverr' tag)
@@ -140,7 +163,7 @@ Enable: sonarr, radarr
   - rutracker-v2 (movies) (custom, use your account)
   - TheRARBG (custom yml)
 
-- Click Sync App Indexers, recheck them in Sonarr & Radarr
+- Click Sync App Indexers, recheck them in Sonarr & Radarr & Lidarr
 
 ### Set up Jellyfin
 
@@ -150,6 +173,7 @@ Enable: sonarr, radarr
   - Movies: /data/media/movies
   - Shows: /data/media/shows
   - Home Vid/Photos: /data/downloads/content
+  - Music: /hot/media/music, /cold/media/music
   - Consider adding dedicated F1 library / any thematic libraries
 - Leave checked allow remote connections
 

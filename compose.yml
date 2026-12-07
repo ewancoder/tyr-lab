@@ -63,6 +63,7 @@ services:
     ports:
       - ${SONARR_PORT}:8989
       - ${RADARR_PORT}:7878
+      - ${LIDARR_PORT}:8686
       - ${BAZARR_PORT}:6767
       - ${PROWLARR_PORT}:9696
       - ${QBITTORRENT_WEBUI_PORT}:8080
@@ -268,6 +269,23 @@ services:
     network_mode: service:gateway
     healthcheck:
       test: ["CMD-SHELL", "curl http://localhost:7878 || exit 1"]
+
+  lidarr:
+    image: lscr.io/linuxserver/lidarr:latest
+    container_name: ${STACK}-lidarr
+    environment:
+      - PUID=${USER_ID}
+      - PGID=${GROUP_ID}
+      - TZ=${TIMEZONE}
+    volumes:
+      - ${CONFIGS_FOLDER}/lidarr:/config
+      - ${HOT_FOLDER}:/hot
+      - ${COLD_FOLDER}:/cold
+      #- ${HOT_FOLDER}:/data # For compatibility.
+    restart: unless-stopped
+    network_mode: service:gateway
+    healthcheck:
+      test: ["CMD-SHELL", "curl http://localhost:8686 || exit 1"]
 
   bazarr:
     image: lscr.io/linuxserver/bazarr:latest
